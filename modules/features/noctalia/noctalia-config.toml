@@ -86,7 +86,7 @@ widgetSpacing = 2
     margin_ends = 0
     padding = 15
     radius = 0
-    start = [ "launcher", "wallpaper", "media", "tray" ]
+    start = [ "launcher", "wallpaper", "clock", "media", "tray" ]
 
         [[bar.widgets.left]]
         clockColor = "none"
