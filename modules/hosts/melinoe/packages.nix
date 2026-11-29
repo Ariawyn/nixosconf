@@ -44,7 +44,6 @@
 
     programs.firefox.enable = true;
 
-    services.mullvad-vpn.package = pkgs.mullvad-vpn;
     services.mullvad-vpn.enable = true;
 
     services.power-profiles-daemon.enable = true;

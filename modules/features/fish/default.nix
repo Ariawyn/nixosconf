@@ -18,11 +18,18 @@
         flakePath = "~/Nix/";
       in {
         ls = "${lib.getExe pkgs.lsd} -l";
+
         v = lib.getExe self'.packages.neovim;
         vim = lib.getExe self'.packages.neovim;
+
         cat = lib.getExe pkgs.bat;
+
         conf = "nvim ${flakePath}";
-        rebuild = "cd ${flakePath} && sudo nixos-rebuild switch --flake .";
+
+        rebuild = "sudo nixos-rebuild switch --flake ${flakePath}";
+        update = "sudo nix flake update --flake ${flakePath}";
+        upgrade = "sudo nixos-rebuild switch --upgrade --flake ${flakePath}";
+        cleanup = "sudo nix-collect-garbage -d";
       };
     };
   };

@@ -1,5 +1,5 @@
 vim.pack.add({
-	{ src = "https://github.com/echasnovski/mini.nvim", name = "mini" } 
+	{ src = "https://github.com/echasnovski/mini.nvim", name = "mini" },
 })
 
 require("mini.pairs").setup() -- Bracket pairs and stuff
@@ -52,4 +52,3 @@ require("mini.animate").setup({
 		subscroll = animate.gen_subscroll.equal({ max_output_steps = 60 }),
 	},
 })
-
