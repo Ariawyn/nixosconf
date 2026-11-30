@@ -1,7 +1,10 @@
-{...}: {
+{self, ...}: {
   flake.nixosModules.melinoePackages = {pkgs, ...}: {
-    environment.systemPackages = with pkgs; [
+    imports = with self.nixosModules; [
       fastfetch
+    ];
+
+    environment.systemPackages = with pkgs; [
       gedit
       thunar
       thunar-volman

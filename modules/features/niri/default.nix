@@ -20,7 +20,7 @@
       inherit pkgs;
       settings = {
         spawn-at-startup = [
-          (lib.getExe self'.packages.myNoctalia)
+          (lib.getExe self'.packages.noctalia)
         ];
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
@@ -65,8 +65,9 @@
 
         binds = {
           "Mod+Return".spawn-sh = "${lib.getExe self'.packages.kitty}";
+          "Mod+B".spawn-sh = "${lib.getExe pkgs.firefox}";
 
-          "Mod+S".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
+          "Mod+S".spawn-sh = "${lib.getExe self'.packages.noctalia} msg panel-toggle launcher";
           "Mod+Q".close-window = _: {};
           "Mod+F".maximize-column = _: {};
           "Mod+G".fullscreen-window = _: {};
