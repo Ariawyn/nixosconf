@@ -23,7 +23,7 @@
       nixd
 
       # tools
-      lua5_5
+			lua5_5
       tree-sitter
       ripgrep
       gcc
