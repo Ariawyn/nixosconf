@@ -2,6 +2,7 @@
   flake.nixosModules.melinoePackages = {pkgs, ...}: {
     imports = with self.nixosModules; [
       fastfetch
+      claude-code
     ];
 
     environment.systemPackages = with pkgs; [

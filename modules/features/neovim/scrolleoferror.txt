@@ -1,0 +1,5 @@
+Error in WinResized Autocommands for "*":
+Lua callback: ...hare/nvim/site/pack/core/opt/scrolleof/lua/scrollEOF.lua:93: Invalid window id: 1034
+stack traceback:
+	[C]: in function '__newindex'
+	...hare/nvim/site/pack/core/opt/scrolleof/lua/scrollEOF.lua:93: in function <...hare/nvim/site/pack/core/opt/scrolleof/lua/scrollEOF.lua:67>
