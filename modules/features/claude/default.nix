@@ -16,7 +16,7 @@
         permissions = {
           deny = [
             "Bash(sudo:*)"
-            "Basd(rm -rf:*)"
+            "Bash(rm -rf:*)"
           ];
         };
       };
