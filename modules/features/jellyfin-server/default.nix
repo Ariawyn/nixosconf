@@ -1,5 +1,5 @@
 {...}: {
-  flake.nixosModules.jellyfin = {...}: {
+  flake.nixosModules.jellyfin-server = {...}: {
     services.jellyfin = {
       enable = true;
       # TCP 8096/8920, UDP 1900/7359 (client auto-discovery)

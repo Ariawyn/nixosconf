@@ -4,7 +4,7 @@
       fastfetch
       claude-code
       nvim
-      jellyfin
+      jellyfin-server
     ];
 
     environment.systemPackages = with pkgs; [
