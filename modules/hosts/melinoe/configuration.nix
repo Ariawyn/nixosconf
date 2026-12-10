@@ -5,36 +5,12 @@
       melinoePackages
       niri
       core
+      audio
+      bluetooth
     ];
-
-    # Bluetooth
-    hardware.bluetooth.enable = true;
 
     # Networking
     networking.hostName = "melinoe";
-
-    # Firewall (VLC Chromecast streaming)
-    networking.firewall = {
-      enable = true;
-      allowedTCPPorts = [8010];
-      allowedUDPPortRanges = [
-        {
-          from = 32768;
-          to = 60999;
-        }
-      ];
-    };
-
-    # Enable sound with pipewire
-    services.pulseaudio.enable = false;
-    security.rtkit.enable = true;
-    services.pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-      jack.enable = true;
-    };
 
     # hardware and nvidia
     hardware.graphics = {
