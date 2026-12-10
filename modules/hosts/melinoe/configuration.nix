@@ -3,7 +3,6 @@
     imports = with self.nixosModules; [
       melinoeHardware
       melinoePackages
-      nvim
       niri
       core
     ];
@@ -13,6 +12,18 @@
 
     # Networking
     networking.hostName = "melinoe";
+
+    # Firewall (VLC Chromecast streaming)
+    networking.firewall = {
+      enable = true;
+      allowedTCPPorts = [8010];
+      allowedUDPPortRanges = [
+        {
+          from = 32768;
+          to = 60999;
+        }
+      ];
+    };
 
     # Enable sound with pipewire
     services.pulseaudio.enable = false;
