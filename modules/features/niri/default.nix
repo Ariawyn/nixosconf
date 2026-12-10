@@ -68,6 +68,8 @@
           "Mod+B".spawn-sh = "${lib.getExe pkgs.firefox}";
 
           "Mod+S".spawn-sh = "${lib.getExe self'.packages.noctalia} msg panel-toggle launcher";
+          "Mod+Shift+S".screenshot = _: {};
+          "Print".screenshot = _: {};
           "Mod+Q".close-window = _: {};
           "Mod+F".maximize-column = _: {};
           "Mod+G".fullscreen-window = _: {};
