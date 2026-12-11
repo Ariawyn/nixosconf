@@ -26,10 +26,9 @@
 
         conf = "nvim ${flakePath}";
 
-        rebuild = "sudo nixos-rebuild switch --flake ${flakePath}";
-        update = "sudo nix flake update --flake ${flakePath}";
-        upgrade = "sudo nixos-rebuild switch --upgrade --flake ${flakePath}";
-        cleanup = "sudo nix-collect-garbage -d";
+        rebuild = "nh os switch ${flakePath}";
+        update = "nh os switch ${flakePath} --update";
+        cleanup = "nh clean all --ask";
       };
     };
   };
