@@ -15,7 +15,13 @@
     lib,
     self',
     ...
-  }: {
+  }: let
+    # bind that runs a noctalia IPC command (shows noctalia's OSD), usable on the lock screen
+    noctaliaMsg = cmd: _: {
+      props.allow-when-locked = true;
+      content.spawn-sh = "${lib.getExe self'.packages.noctalia} msg ${cmd}";
+    };
+  in {
     packages.myNiri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
       settings = {
@@ -120,6 +126,25 @@
           "Mod+Ctrl+L".set-column-width = "+5%";
           "Mod+Ctrl+J".set-window-height = "-5%";
           "Mod+Ctrl+K".set-window-height = "+5%";
+
+          # volume,keyboard and screen brightness and media keys
+          "XF86AudioRaiseVolume" = noctaliaMsg "volume-up";
+          "XF86AudioLowerVolume" = noctaliaMsg "volume-down";
+          "XF86AudioMute" = noctaliaMsg "volume-mute";
+          "XF86AudioMicMute" = noctaliaMsg "mic-mute";
+          "XF86MonBrightnessUp" = noctaliaMsg "brightness-up";
+          "XF86MonBrightnessDown" = noctaliaMsg "brightness-down";
+          "XF86AudioPlay" = noctaliaMsg "media toggle";
+          "XF86AudioNext" = noctaliaMsg "media next";
+          "XF86AudioPrev" = noctaliaMsg "media previous";
+          "XF86KbdBrightnessUp" = _: {
+            props.allow-when-locked = true;
+            content.spawn = [(lib.getExe pkgs.brightnessctl) "-d" "*::kbd_backlight" "set" "+1"];
+          };
+          "XF86KbdBrightnessDown" = _: {
+            props.allow-when-locked = true;
+            content.spawn = [(lib.getExe pkgs.brightnessctl) "-d" "*::kbd_backlight" "set" "1-"];
+          };
         };
       };
     };
