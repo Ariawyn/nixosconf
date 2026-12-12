@@ -3,10 +3,7 @@
     imports = with self.nixosModules; [
       melinoeHardware
       melinoePackages
-      niri
-      core
-      audio
-      bluetooth
+      desktop
     ];
 
     # Networking
