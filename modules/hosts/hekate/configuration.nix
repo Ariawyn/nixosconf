@@ -6,16 +6,6 @@
       desktop
     ];
 
-    systemd.services.powerkey-logger = {
-      description = "Log which device sends power/sleep keys";
-      wantedBy = ["multi-user.target"];
-      path = with pkgs; [libinput gnugrep];
-      script = ''
-        libinput debug-events --show-keycodes 2>&1 \
-          | grep --line-buffered -E "DEVICE_ADDED|KEY_POWER|KEY_SLEEP"
-      '';
-    };
-
     # stupid keyboard sends power and sleep events spuriously so this is the fix
     services.logind.settings.Login = {
       HandleSuspendKey = "ignore";
@@ -29,7 +19,7 @@
 
     networking.hostName = "hekate";
 
-    # hardware
+    # hardware driverss
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -37,6 +27,11 @@
 
     services.xserver.enable = true;
     services.xserver.videoDrivers = ["amdgpu"];
+
+    # monitors
+    wrappers.niri.settings.outputs."PNP(AOC) Q27G2WG4 0x0000BF48" = {
+      mode = "2560x1440@143.912";
+    };
 
     # display manager
     services.displayManager.autoLogin = {
