@@ -16,6 +16,11 @@
       '';
     };
 
+    # stupid keyboard sends power and sleep events spuriously so this is the fix
+    services.udev.extraRules = ''
+      SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUSTeK ROG FALCHION System Control", ENV{LIBINPUT_IGNORE_DEVICE}="1", TAG-="power-switch"
+    '';
+
     networking.hostName = "hekate";
 
     # hardware
@@ -23,8 +28,6 @@
       enable = true;
       enable32Bit = true;
     };
-
-    services.logind.settings.Login.HandlePowerKey = "ignore";
 
     services.xserver.enable = true;
     services.xserver.videoDrivers = ["amdgpu"];
