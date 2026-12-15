@@ -17,6 +17,7 @@
     };
 
     # stupid keyboard sends power and sleep events spuriously so this is the fix
+    services.logind.settings.Login.HandleSuspendKey = "ignore";
     services.udev.extraRules = ''
       SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUSTeK ROG FALCHION System Control", ENV{LIBINPUT_IGNORE_DEVICE}="1", TAG-="power-switch"
     '';
