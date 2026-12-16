@@ -11,7 +11,8 @@
         set fish_greeting
         fish_vi_key_bindings
 
-        ${lib.getExe pkgs.starship} init fish | source
+        set -gx STARSHIP_CONFIG ${self'.packages.starship}/starship.toml
+        ${lib.getExe self'.packages.starship} init fish | source
       '';
 
       shellAliases = let
@@ -22,7 +23,7 @@
         v = lib.getExe self'.packages.neovim;
         vim = lib.getExe self'.packages.neovim;
 
-        cat = lib.getExe pkgs.bat;
+        cat = lib.getExe self'.packages.bat;
 
         conf = "nvim ${flakePath}";
 

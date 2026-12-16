@@ -6,18 +6,12 @@
       desktop
     ];
 
+    networking.hostName = "hekate";
+
     # stupid keyboard sends power and sleep events spuriously so this is the fix
-    services.logind.settings.Login = {
-      HandleSuspendKey = "ignore";
-      HandleSuspendKeyLongPress = "ignore";
-      HandleHibernateKey = "ignore";
-      HandleHibernateKeyLongPress = "ignore";
-    };
     services.udev.extraRules = ''
       SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUSTeK ROG FALCHION System Control", ENV{LIBINPUT_IGNORE_DEVICE}="1", TAG-="power-switch"
     '';
-
-    networking.hostName = "hekate";
 
     # hardware driverss
     hardware.graphics = {
@@ -28,7 +22,7 @@
     services.xserver.enable = true;
     services.xserver.videoDrivers = ["amdgpu"];
 
-    # monitors
+    # monitors, set output settings on niri wrapper
     wrappers.niri.settings.outputs."PNP(AOC) Q27G2WG4 0x0000BF48" = {
       mode = "2560x1440@143.912";
     };
