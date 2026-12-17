@@ -2,7 +2,6 @@
   perSystem = {pkgs, ...}: {
     packages.starship = inputs.wrapper-modules.wrappers.starship.wrap {
       inherit pkgs;
-      preset = "tokyo-night";
     };
   };
 }

@@ -21,11 +21,15 @@
       discord
       obsidian
       btop
+      snapshot
+      goxlr-utility
     ];
     programs.firefox.enable = true;
 
     services.mullvad-vpn.enable = true;
     services.mullvad-vpn.gui.enable = true;
+
+    services.goxlr-utility.enable = true;
 
     programs._1password.enable = true;
     programs._1password-gui = {
