@@ -2,8 +2,6 @@
   flake.nixosModules.melinoePackages = {pkgs, ...}: {
     imports = with self.nixosModules; [
       fastfetch
-      claude-code
-      nvim
       jellyfin-server
     ];
 
@@ -15,10 +13,8 @@
       vlc
       pavucontrol
       qbittorrent
-      godot
       discord
       steam
-      obsidian
       wdisplays
     ];
 

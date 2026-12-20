@@ -4,6 +4,7 @@
       melinoeHardware
       melinoePackages
       desktop
+      development
     ];
 
     # Networking
