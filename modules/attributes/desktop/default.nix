@@ -9,6 +9,7 @@
       audio
       bluetooth
       niri
+      displayManager
     ];
   in {
     imports = modules;
