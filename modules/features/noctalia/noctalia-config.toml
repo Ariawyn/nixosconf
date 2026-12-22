@@ -625,7 +625,7 @@ translucentWidgets = true
 
 [wallpaper]
 automationEnabled = false
-directory = "/home/aria/Nix/modules/hosts/melinoe/wallpapers"
+directory = "/home/aria/Nix/assets/wallpapers"
 enableMultiMonitorDirectories = false
 enabled = true
 favorites = []
@@ -649,19 +649,19 @@ useWallhaven = false
 viewMode = "singe"
 
     [wallpaper.default]
-    path = "/home/aria/Nix/modules/hosts/melinoe/wallpapers/wallhaven-9oe8yd.jpg"
+    path = "/home/aria/Nix/assets/wallpapers/wallhaven-9oe8yd.jpg"
 
     [wallpaper.last]
-    path = "/home/aria/Nix/modules/hosts/melinoe/wallpapers/wallhaven-9oe8yd.jpg"
+    path = "/home/aria/Nix/assets/wallpapers/wallhaven-9oe8yd.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/aria/Nix/modules/hosts/melinoe/wallpapers/wallhaven-9oe8yd.jpg"
+    path = "/home/aria/Nix/assets/wallpapers/wallhaven-9oe8yd.jpg"
 
     [[wallpaper.favorite]]
-    path = "/home/aria/Nix/modules/hosts/melinoe/wallpapers/freeway-past.png"
+    path = "/home/aria/Nix/assets/wallpapers/freeway-past.png"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/aria/Nix/modules/hosts/melinoe/wallpapers/freeway-present.png"
+    path = "/home/aria/Nix/assets/wallpapers/freeway-present.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-content"
