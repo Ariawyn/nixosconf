@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.melinoeConfiguration = {...}: {
+  flake.nixosModules.melinoeConfiguration = {pkgs, ...}: {
     imports = with self.nixosModules; [
       melinoeHardware
       melinoePackages
